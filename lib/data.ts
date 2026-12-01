@@ -2722,11 +2722,11 @@ export const team: TeamMember[] = [
   },
   {
     name: "Mark Spinelli",
-    role: "Director",
+    role: "Sales Manager",
     phone: "0401 385 662",
     email: "mark@spinellire.com",
     image: "/staff/mark-spinelli.jpg",
-    bio: "Mark Spinelli is a Director at Spinelli Real Estate, bringing a wealth of industry experience and a deep commitment to the Illawarra community. As part of the Spinelli family, Mark plays a key role in driving the agency forward and ensuring every client receives the highest standard of service. His extensive local knowledge, strong negotiation skills and genuine passion for real estate make him a trusted advisor to buyers, sellers and investors across the region. Mark is dedicated to building lasting relationships with clients and upholding the values of integrity, transparency and excellence that define the Spinelli name.",
+    bio: "Mark Spinelli is the Sales Manager at Spinelli Real Estate, bringing a wealth of industry experience and a deep commitment to the Illawarra community. As part of the Spinelli family, Mark plays a key role in driving the agency forward and ensuring every client receives the highest standard of service. His extensive local knowledge, strong negotiation skills and genuine passion for real estate make him a trusted advisor to buyers, sellers and investors across the region. Mark is dedicated to building lasting relationships with clients and upholding the values of integrity, transparency and excellence that define the Spinelli name.",
   },
   {
     name: "Zoe Porritt",
