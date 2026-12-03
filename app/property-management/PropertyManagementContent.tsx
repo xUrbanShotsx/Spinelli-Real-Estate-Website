@@ -73,7 +73,6 @@ const whyUs = [
 /* ── Main component ───────────────────────────────────── */
 export default function PropertyManagementContent() {
   const [activeTab, setActiveTab] = useState<"residential" | "commercial">("residential");
-  const [expandedService, setExpandedService] = useState<number | null>(null);
   const [activeStep, setActiveStep] = useState(0);
   const [hoveredWhy, setHoveredWhy] = useState<number | null>(null);
 
@@ -82,8 +81,7 @@ export default function PropertyManagementContent() {
   return (
     <>
       {/* ── Hero ── */}
-      <section className="relative flex items-center justify-center text-center" style={{ minHeight: "100vh" }}>
-        {/* Background photo */}
+      <section className="relative flex items-end" style={{ minHeight: "100vh" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/Rentalbackdrop.jpg"
@@ -92,35 +90,20 @@ export default function PropertyManagementContent() {
           className="absolute inset-0 object-cover"
           style={{ width: "100%", height: "100%" }}
         />
-        {/* Gradient overlay */}
-        <div
-          className="absolute inset-0"
-          style={{ background: "rgba(13,51,72,0.55)" }}
-        />
-        <div className="relative w-full max-w-7xl mx-auto px-6 sm:px-12 lg:px-20 py-40">
+        <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.1) 60%, rgba(0,0,0,0.0) 100%)" }} />
+        <div className="relative w-full max-w-screen-2xl mx-auto px-6 sm:px-10 pb-16 md:pb-24">
           <h1
             style={{
               fontFamily: "var(--font-display)",
-              fontSize: "clamp(3rem, 7vw, 6.5rem)",
+              fontSize: "clamp(3.5rem, 8vw, 8rem)",
               color: "#ffffff",
               fontWeight: 300,
-              letterSpacing: "-0.03em",
-              lineHeight: 1.0,
-              marginBottom: "28px",
+              letterSpacing: "-0.04em",
+              lineHeight: 0.95,
             }}
           >
-            Your Investment.<br />Our Priority.
+            Property<br />Management
           </h1>
-          <p style={{ fontFamily: "var(--font-sans)", fontSize: "15px", color: "rgba(255,255,255,0.75)", lineHeight: 1.85, maxWidth: "48ch", marginBottom: "36px", margin: "0 auto 36px" }}>
-            For over 12 years, Spinelli Real Estate has been the Illawarra&apos;s most trusted property management team. We protect your investment, secure great tenants and maximise your returns.
-          </p>
-          <Link
-            href="/appraisal"
-            className="inline-block px-7 py-3.5 text-[12px] font-medium tracking-wide transition-opacity hover:opacity-85"
-            style={{ backgroundColor: "#5BC2E7", color: "#ffffff", fontFamily: "var(--font-sans)", letterSpacing: "0.08em", textTransform: "uppercase" }}
-          >
-            Get a Free Appraisal
-          </Link>
         </div>
       </section>
 
@@ -196,34 +179,31 @@ export default function PropertyManagementContent() {
       </section>
 
       {/* ── Services ── */}
-      <section style={{ backgroundColor: "#ffffff", padding: "100px 0" }}>
-        <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-20">
+      <section style={{ backgroundColor: "#F7F5F2", padding: "100px 0" }}>
+        <div className="max-w-screen-2xl mx-auto px-6 sm:px-10">
 
           {/* Header + tab switcher */}
-          <div
-            className="flex flex-wrap items-end justify-between gap-6 pb-10 mb-2"
-            style={{ borderBottom: "1px solid #E8E5DF" }}
-          >
+          <div className="flex flex-wrap items-end justify-between gap-6 mb-14">
             <div>
               <span className="label-tag">Our Services</span>
               <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)", color: "#000000", fontWeight: 300, letterSpacing: "-0.03em", lineHeight: 1.1 }}>
                 What We Manage
               </h2>
             </div>
-            <div style={{ display: "flex", border: "1px solid #E8E5DF", overflow: "hidden" }}>
+            <div style={{ display: "flex", gap: "4px" }}>
               {(["residential", "commercial"] as const).map((tab) => (
                 <button
                   key={tab}
-                  onClick={() => { setActiveTab(tab); setExpandedService(null); }}
+                  onClick={() => setActiveTab(tab)}
                   style={{
                     fontFamily: "var(--font-sans)",
                     fontSize: "11px",
-                    letterSpacing: "0.1em",
-                    textTransform: "capitalize",
-                    padding: "10px 24px",
-                    backgroundColor: activeTab === tab ? "#000000" : "#ffffff",
+                    letterSpacing: "0.12em",
+                    textTransform: "uppercase",
+                    padding: "10px 22px",
+                    backgroundColor: activeTab === tab ? "#0D3348" : "transparent",
                     color: activeTab === tab ? "#ffffff" : "#7a7265",
-                    border: "none",
+                    border: `1px solid ${activeTab === tab ? "#0D3348" : "#D8D4CE"}`,
                     cursor: "pointer",
                     transition: "all 0.2s ease",
                   }}
@@ -234,80 +214,66 @@ export default function PropertyManagementContent() {
             </div>
           </div>
 
-          {/* Services as editorial rows */}
-          <div>
-            {services.map((s, i) => {
-              const isOpen = expandedService === i;
-              return (
-                <button
-                  key={s.num}
-                  onClick={() => setExpandedService(isOpen ? null : i)}
-                  className="w-full text-left"
+          {/* Card grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px" style={{ backgroundColor: "#E8E4DE" }}>
+            {services.map((s) => (
+              <div
+                key={s.num}
+                style={{
+                  backgroundColor: "#ffffff",
+                  padding: "40px 36px",
+                  transition: "background-color 0.25s ease",
+                }}
+                onMouseEnter={e => (e.currentTarget.style.backgroundColor = "#0D3348")}
+                onMouseLeave={e => (e.currentTarget.style.backgroundColor = "#ffffff")}
+                className="group"
+              >
+                <span
                   style={{
-                    borderBottom: "1px solid #E8E5DF",
-                    padding: "0",
-                    background: "none",
-                    cursor: "pointer",
+                    fontFamily: "var(--font-display)",
+                    fontSize: "3rem",
+                    fontWeight: 300,
+                    letterSpacing: "-0.06em",
+                    lineHeight: 1,
+                    display: "block",
+                    marginBottom: "28px",
+                    color: "#5BC2E7",
+                    opacity: 0.5,
+                    transition: "opacity 0.25s",
                   }}
+                  className="group-hover:opacity-100"
                 >
-                  <div
-                    className="grid md:grid-cols-[80px_1fr_auto] gap-6 md:gap-12 items-center py-6"
-                    style={{ transition: "opacity 0.2s" }}
-                  >
-                    <span
-                      style={{
-                        fontFamily: "var(--font-display)",
-                        fontSize: "clamp(1.5rem, 2.5vw, 2rem)",
-                        color: "#5BC2E7",
-                        fontWeight: 300,
-                        letterSpacing: "-0.04em",
-                        lineHeight: 1,
-                        opacity: isOpen ? 1 : 0.4,
-                        transition: "opacity 0.2s",
-                      }}
-                    >
-                      {s.num}
-                    </span>
-                    <div>
-                      <h3
-                        style={{
-                          fontFamily: "var(--font-display)",
-                          fontSize: "clamp(1.1rem, 2vw, 1.4rem)",
-                          color: "#000000",
-                          fontWeight: 300,
-                          letterSpacing: "-0.02em",
-                          marginBottom: isOpen ? "10px" : "0",
-                          transition: "margin 0.3s",
-                        }}
-                      >
-                        {s.title}
-                      </h3>
-                      <div
-                        style={{
-                          maxHeight: isOpen ? "120px" : "0",
-                          overflow: "hidden",
-                          transition: "max-height 0.4s ease",
-                        }}
-                      >
-                        <p style={{ fontFamily: "var(--font-sans)", fontSize: "14px", color: "#7a7265", lineHeight: 1.85 }}>
-                          {s.desc}
-                        </p>
-                      </div>
-                    </div>
-                    <svg
-                      fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}
-                      style={{
-                        width: "18px", height: "18px", flexShrink: 0, color: "#a2b0aa",
-                        transform: isOpen ? "rotate(45deg)" : "rotate(0deg)",
-                        transition: "transform 0.25s ease",
-                      }}
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
-                    </svg>
-                  </div>
-                </button>
-              );
-            })}
+                  {s.num}
+                </span>
+                <h3
+                  style={{
+                    fontFamily: "var(--font-display)",
+                    fontSize: "clamp(1.1rem, 1.8vw, 1.35rem)",
+                    fontWeight: 300,
+                    letterSpacing: "-0.025em",
+                    lineHeight: 1.2,
+                    marginBottom: "14px",
+                    color: "#000000",
+                    transition: "color 0.25s",
+                  }}
+                  className="group-hover:!text-white"
+                >
+                  {s.title}
+                </h3>
+                <p
+                  style={{
+                    fontFamily: "var(--font-sans)",
+                    fontSize: "13px",
+                    lineHeight: 1.85,
+                    color: "#7a7265",
+                    transition: "color 0.25s",
+                  }}
+                  className="group-hover:!text-white/70"
+                >
+                  {s.desc}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
