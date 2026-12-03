@@ -56,38 +56,243 @@ function Dropdown({ label, value, options, onChange }: {
   );
 }
 
-const suburbImages: Record<string, string> = {
-  "wollongong":              "/Wollongong.jpg",
-  "kiama":                   "/Kiama.jpg",
-  "shellharbour":            "/Shellharbour.jpg",
-  "gerringong":              "/Gerringong.jpg",
-  "austinmer":               "/Austinmer.jpg",
-  "dapto":                   "/Dapto.jpg",
-  "figtree":                 "/Figtree.jpg",
-  "jamberoo":                "/Jamberoo.jpg",
-  "berry":                   "/Berry.webp",
-  "nowra":                   "/Nowra.jpg",
-  "lake-illawarra":          "/lake-illawarra.jpg",
-  "thirroul":                "/Elevation.jpg",
-  "corrimal":                "/Rooftop.jpg",
-  "fairy-meadow":            "/bluewater.jpg",
-  "helensburgh":             "/droneshot.jpg",
-  "barrack-heights":         "/Shellharbour.jpg",
-  "barrack-point":           "/bluewater.jpg",
-  "shell-cove":              "/Shellharbour.jpg",
-  "shellharbour-city-centre":"/Shellharbour.jpg",
-  "warilla":                 "/Elevation.jpg",
-  "windang":                 "/bluewater.jpg",
-  "calderwood":              "/Elevation.jpg",
-  "tullimbar":               "/Elevation.jpg",
-  "yellow-rock-ridge":       "/Rooftop.jpg",
-  "blackbutt":               "/Rooftop.jpg",
-  "dunmore":                 "/Jamberoo.jpg",
-  "croom":                   "/Jamberoo.jpg",
+/* ── Suburb icons (unique SVG per suburb) ─────────────────── */
+const suburbIcons: Record<string, React.ReactNode> = {
+  "wollongong": (
+    <svg viewBox="0 0 56 56" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      {/* City skyline */}
+      <rect x="6" y="28" width="8" height="20" /><rect x="16" y="20" width="8" height="28" /><rect x="26" y="14" width="10" height="34" /><rect x="38" y="22" width="7" height="26" /><rect x="47" y="30" width="5" height="18" />
+      <line x1="4" y1="48" x2="52" y2="48" />
+    </svg>
+  ),
+  "kiama": (
+    <svg viewBox="0 0 56 56" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      {/* Blowhole spray + cliff */}
+      <path d="M28 42 Q28 30 28 22" /><path d="M28 22 Q22 14 18 8" /><path d="M28 22 Q34 14 38 8" /><path d="M28 22 Q28 10 28 6" />
+      <path d="M4 48 Q14 40 28 42 Q42 40 52 48" />
+    </svg>
+  ),
+  "shellharbour": (
+    <svg viewBox="0 0 56 56" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      {/* Anchor */}
+      <circle cx="28" cy="14" r="5" /><line x1="28" y1="19" x2="28" y2="46" /><line x1="14" y1="26" x2="42" y2="26" />
+      <path d="M14 26 Q10 40 20 44" /><path d="M42 26 Q46 40 36 44" />
+    </svg>
+  ),
+  "gerringong": (
+    <svg viewBox="0 0 56 56" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      {/* Lighthouse */}
+      <rect x="23" y="18" width="10" height="28" /><polygon points="23,18 28,8 33,18" /><rect x="20" y="46" width="16" height="4" />
+      <line x1="33" y1="22" x2="46" y2="16" /><line x1="33" y1="26" x2="48" y2="24" />
+      <path d="M4 48 Q16 44 28 46 Q40 44 52 48" />
+    </svg>
+  ),
+  "austinmer": (
+    <svg viewBox="0 0 56 56" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      {/* Waves + sun */}
+      <circle cx="28" cy="16" r="8" /><line x1="28" y1="4" x2="28" y2="6" /><line x1="28" y1="26" x2="28" y2="28" /><line x1="16" y1="16" x2="14" y2="16" /><line x1="40" y1="16" x2="42" y2="16" /><line x1="19.5" y1="7.5" x2="18" y2="6" /><line x1="36.5" y1="7.5" x2="38" y2="6" /><line x1="19.5" y1="24.5" x2="18" y2="26" /><line x1="36.5" y1="24.5" x2="38" y2="26" />
+      <path d="M4 36 Q10 32 16 36 Q22 40 28 36 Q34 32 40 36 Q46 40 52 36" />
+      <path d="M4 44 Q10 40 16 44 Q22 48 28 44 Q34 40 40 44 Q46 48 52 44" />
+    </svg>
+  ),
+  "dapto": (
+    <svg viewBox="0 0 56 56" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      {/* Train */}
+      <rect x="8" y="20" width="40" height="20" rx="4" /><rect x="14" y="26" width="8" height="8" rx="1" /><rect x="34" y="26" width="8" height="8" rx="1" />
+      <circle cx="16" cy="44" r="4" /><circle cx="40" cy="44" r="4" />
+      <line x1="8" y1="40" x2="4" y2="44" /><line x1="48" y1="40" x2="52" y2="44" />
+      <line x1="4" y1="44" x2="52" y2="44" />
+    </svg>
+  ),
+  "figtree": (
+    <svg viewBox="0 0 56 56" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      {/* Fig leaf */}
+      <path d="M28 48 Q28 36 28 28 Q16 20 14 10 Q22 8 28 16 Q34 8 42 10 Q40 20 28 28" />
+      <path d="M28 28 Q22 34 18 42" /><path d="M28 28 Q34 34 38 42" />
+    </svg>
+  ),
+  "jamberoo": (
+    <svg viewBox="0 0 56 56" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      {/* Mountain peaks */}
+      <path d="M4 48 L18 20 L28 34 L38 14 L52 48 Z" />
+      <path d="M4 48 L52 48" />
+      <path d="M22 34 L28 28" />
+    </svg>
+  ),
+  "berry": (
+    <svg viewBox="0 0 56 56" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      {/* Heritage arch / Georgian building */}
+      <rect x="6" y="24" width="44" height="24" /><path d="M6 24 Q6 10 28 10 Q50 10 50 24" />
+      <rect x="22" y="32" width="12" height="16" /><rect x="12" y="30" width="8" height="8" /><rect x="36" y="30" width="8" height="8" />
+      <line x1="4" y1="48" x2="52" y2="48" />
+    </svg>
+  ),
+  "nowra": (
+    <svg viewBox="0 0 56 56" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      {/* Bridge arch over river */}
+      <path d="M4 36 Q28 14 52 36" /><line x1="4" y1="36" x2="52" y2="36" />
+      <line x1="14" y1="36" x2="14" y2="28" /><line x1="22" y1="36" x2="22" y2="22" /><line x1="34" y1="36" x2="34" y2="22" /><line x1="42" y1="36" x2="42" y2="28" />
+      <path d="M4 44 Q14 40 22 44 Q32 48 40 44 Q48 40 52 44" />
+    </svg>
+  ),
+  "lake-illawarra": (
+    <svg viewBox="0 0 56 56" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      {/* Lake ripples */}
+      <ellipse cx="28" cy="30" rx="22" ry="12" />
+      <ellipse cx="28" cy="30" rx="14" ry="7" />
+      <ellipse cx="28" cy="30" rx="6" ry="3" />
+      <path d="M4 46 Q16 42 28 44 Q40 42 52 46" />
+    </svg>
+  ),
+  "thirroul": (
+    <svg viewBox="0 0 56 56" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      {/* Escarpment cliff + sea */}
+      <path d="M4 28 L16 28 L22 16 L36 20 L44 10 L52 14 L52 36 L4 36 Z" />
+      <path d="M4 42 Q10 38 16 42 Q22 46 28 42 Q34 38 40 42 Q46 46 52 42" />
+    </svg>
+  ),
+  "corrimal": (
+    <svg viewBox="0 0 56 56" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      {/* Industrial chimney stacks (coal heritage) */}
+      <rect x="10" y="14" width="8" height="32" /><rect x="24" y="8" width="8" height="38" /><rect x="38" y="18" width="8" height="28" />
+      <path d="M10 14 Q14 8 18 14" /><path d="M24 8 Q28 2 32 8" /><path d="M38 18 Q42 12 46 18" />
+      <line x1="4" y1="46" x2="52" y2="46" />
+    </svg>
+  ),
+  "fairy-meadow": (
+    <svg viewBox="0 0 56 56" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      {/* Flower */}
+      <circle cx="28" cy="28" r="5" />
+      <ellipse cx="28" cy="16" rx="4" ry="7" /><ellipse cx="28" cy="40" rx="4" ry="7" />
+      <ellipse cx="16" cy="28" rx="7" ry="4" /><ellipse cx="40" cy="28" rx="7" ry="4" />
+      <ellipse cx="19.5" cy="19.5" rx="4" ry="7" transform="rotate(-45 19.5 19.5)" />
+      <ellipse cx="36.5" cy="19.5" rx="4" ry="7" transform="rotate(45 36.5 19.5)" />
+      <ellipse cx="19.5" cy="36.5" rx="4" ry="7" transform="rotate(45 19.5 36.5)" />
+      <ellipse cx="36.5" cy="36.5" rx="4" ry="7" transform="rotate(-45 36.5 36.5)" />
+      <line x1="28" y1="33" x2="28" y2="50" />
+    </svg>
+  ),
+  "helensburgh": (
+    <svg viewBox="0 0 56 56" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      {/* Forest / tall trees */}
+      <polygon points="14,42 20,22 26,42" /><polygon points="22,42 28,16 34,42" /><polygon points="30,42 36,22 42,42" />
+      <line x1="4" y1="42" x2="52" y2="42" />
+      <line x1="20" y1="34" x2="20" y2="42" /><line x1="28" y1="34" x2="28" y2="42" /><line x1="36" y1="34" x2="36" y2="42" />
+    </svg>
+  ),
+  "barrack-heights": (
+    <svg viewBox="0 0 56 56" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      {/* Houses on elevated ground */}
+      <path d="M4 36 Q16 28 28 30 Q40 28 52 36" />
+      <path d="M12 30 L18 22 L24 30 Z" /><rect x="13" y="30" width="10" height="8" />
+      <path d="M30 28 L36 20 L42 28 Z" /><rect x="31" y="28" width="10" height="8" />
+      <line x1="4" y1="44" x2="52" y2="44" />
+    </svg>
+  ),
+  "barrack-point": (
+    <svg viewBox="0 0 56 56" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      {/* Lighthouse with light rays */}
+      <rect x="22" y="20" width="12" height="26" /><polygon points="22,20 28,8 34,20" /><rect x="18" y="46" width="20" height="4" />
+      <circle cx="28" cy="20" r="3" fill="white" stroke="none" />
+      <line x1="34" y1="14" x2="44" y2="8" /><line x1="36" y1="20" x2="48" y2="18" /><line x1="34" y1="26" x2="44" y2="30" />
+    </svg>
+  ),
+  "shell-cove": (
+    <svg viewBox="0 0 56 56" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      {/* Sailboat */}
+      <path d="M28 10 L28 40" /><path d="M28 12 L46 36 L28 36 Z" /><path d="M28 18 L14 36 L28 36 Z" />
+      <path d="M14 40 Q28 44 42 40" />
+      <path d="M4 46 Q14 42 22 46 Q30 50 38 46 Q46 42 52 46" />
+    </svg>
+  ),
+  "shellharbour-city-centre": (
+    <svg viewBox="0 0 56 56" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      {/* Modern commercial buildings */}
+      <rect x="4" y="22" width="14" height="26" /><rect x="20" y="12" width="16" height="36" /><rect x="38" y="18" width="14" height="30" />
+      <rect x="8" y="26" width="4" height="4" /><rect x="8" y="34" width="4" height="4" />
+      <rect x="24" y="16" width="4" height="4" /><rect x="30" y="16" width="4" height="4" /><rect x="24" y="24" width="4" height="4" /><rect x="30" y="24" width="4" height="4" />
+      <rect x="42" y="22" width="4" height="4" /><rect x="42" y="30" width="4" height="4" />
+      <line x1="4" y1="48" x2="52" y2="48" />
+    </svg>
+  ),
+  "warilla": (
+    <svg viewBox="0 0 56 56" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      {/* Lakeshore / waterfront */}
+      <path d="M4 30 Q12 24 20 28 Q28 32 36 28 Q44 24 52 28" />
+      <path d="M4 38 Q12 32 20 36 Q28 40 36 36 Q44 32 52 36" />
+      <path d="M4 46 Q12 40 20 44 Q28 48 36 44 Q44 40 52 44" />
+      <path d="M14 28 Q16 20 24 18 Q32 16 36 24" />
+    </svg>
+  ),
+  "windang": (
+    <svg viewBox="0 0 56 56" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      {/* Bridge / peninsula */}
+      <line x1="4" y1="32" x2="52" y2="32" />
+      <path d="M4 32 Q14 18 28 16 Q42 18 52 32" />
+      <line x1="12" y1="32" x2="16" y2="22" /><line x1="22" y1="32" x2="24" y2="18" /><line x1="34" y1="32" x2="32" y2="18" /><line x1="44" y1="32" x2="40" y2="22" />
+      <path d="M4 40 Q14 36 22 40 Q30 44 38 40 Q46 36 52 40" />
+    </svg>
+  ),
+  "calderwood": (
+    <svg viewBox="0 0 56 56" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      {/* Valley with new homes */}
+      <path d="M4 44 Q14 28 28 24 Q42 28 52 44" />
+      <path d="M16 38 L20 30 L24 38 Z" /><rect x="17" y="38" width="6" height="6" />
+      <path d="M32 36 L36 28 L40 36 Z" /><rect x="33" y="36" width="6" height="6" />
+      <line x1="4" y1="48" x2="52" y2="48" />
+    </svg>
+  ),
+  "tullimbar": (
+    <svg viewBox="0 0 56 56" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      {/* Rolling hills / estate */}
+      <path d="M4 40 Q14 24 24 28 Q34 32 44 20 Q52 12 52 40" />
+      <path d="M4 48 Q16 42 28 46 Q40 42 52 48" />
+    </svg>
+  ),
+  "yellow-rock-ridge": (
+    <svg viewBox="0 0 56 56" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      {/* Rocky escarpment */}
+      <path d="M4 46 L10 36 L16 40 L22 24 L28 28 L34 18 L40 26 L46 20 L52 32 L52 46 Z" />
+      <line x1="4" y1="46" x2="52" y2="46" />
+    </svg>
+  ),
+  "blackbutt": (
+    <svg viewBox="0 0 56 56" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      {/* Eucalyptus gum tree */}
+      <line x1="28" y1="48" x2="28" y2="20" />
+      <path d="M28 20 Q18 14 14 8 Q22 6 28 14 Q34 6 42 8 Q38 14 28 20" />
+      <path d="M28 28 Q20 24 16 18" /><path d="M28 28 Q36 24 40 18" />
+      <path d="M28 36 Q22 32 18 28" /><path d="M28 36 Q34 32 38 28" />
+    </svg>
+  ),
+  "dunmore": (
+    <svg viewBox="0 0 56 56" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      {/* Rural / pastoral fence + rolling hill */}
+      <path d="M4 36 Q16 26 28 28 Q40 30 52 24" />
+      <line x1="12" y1="32" x2="12" y2="44" /><line x1="22" y1="30" x2="22" y2="42" /><line x1="32" y1="30" x2="32" y2="42" /><line x1="42" y1="28" x2="42" y2="40" />
+      <line x1="12" y1="36" x2="42" y2="32" /><line x1="12" y1="40" x2="42" y2="36" />
+    </svg>
+  ),
+  "croom": (
+    <svg viewBox="0 0 56 56" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      {/* Open fields / horizon */}
+      <path d="M4 30 Q16 26 28 28 Q40 30 52 26" />
+      <line x1="4" y1="38" x2="52" y2="38" />
+      <line x1="4" y1="46" x2="52" y2="46" />
+      <circle cx="40" cy="18" r="6" />
+      <line x1="40" y1="10" x2="40" y2="8" /><line x1="34" y1="12" x2="32" y2="10" /><line x1="32" y1="18" x2="30" y2="18" />
+    </svg>
+  ),
 };
-const fallbackImage = "/suburb.jpg";
+
+const fallbackIcon = (
+  <svg viewBox="0 0 56 56" fill="none" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M28 8 L4 28 L10 28 L10 48 L22 48 L22 36 L34 36 L34 48 L46 48 L46 28 L52 28 Z" />
+  </svg>
+);
 
 function SuburbCard({ suburb, blurred }: { suburb: Suburb; blurred: boolean }) {
+  const icon = suburbIcons[suburb.slug] ?? fallbackIcon;
   return (
     <Link href={`/suburbs/${suburb.slug}`} className="block group">
       <div
@@ -104,10 +309,10 @@ function SuburbCard({ suburb, blurred }: { suburb: Suburb; blurred: boolean }) {
           justifyContent: "center",
         }}
       >
-        {/* House icon */}
-        <svg viewBox="0 0 80 72" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ width: "64px", height: "64px", opacity: 0.25 }}>
-          <path d="M40 4L2 36h10v32h20V48h16v20h20V36h10L40 4z" fill="#ffffff" />
-        </svg>
+        {/* Suburb-specific icon */}
+        <div style={{ width: "80px", height: "80px", opacity: 0.35, transition: "opacity 0.25s ease" }} className="group-hover:opacity-60">
+          {icon}
+        </div>
 
         {/* Arrow on hover */}
         <div style={{ position: "absolute", top: "14px", right: "14px", backgroundColor: "rgba(255,255,255,0.9)", padding: "6px", opacity: 0, transition: "opacity 0.2s ease" }} className="group-hover:opacity-100">
