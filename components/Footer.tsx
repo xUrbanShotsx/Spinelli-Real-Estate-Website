@@ -6,7 +6,7 @@ const links = [
   { label: "Sell", href: "/sell" },
   { label: "Rent", href: "/rent" },
   { label: "Commercial", href: "/commercial" },
-  { label: "Projects", href: "/projects" },
+  { label: "Projects", href: "https://projects.spinellirealestate.com.au/" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];

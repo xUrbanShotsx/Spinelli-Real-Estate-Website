@@ -1,6 +1,20 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        source: "/projects",
+        destination: "https://projects.spinellirealestate.com.au/",
+        permanent: false,
+      },
+      {
+        source: "/projects/:path*",
+        destination: "https://projects.spinellirealestate.com.au/:path*",
+        permanent: false,
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       {

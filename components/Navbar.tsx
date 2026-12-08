@@ -28,7 +28,7 @@ const navItems = [
       { label: "Property Management", href: "/property-management", sub: "Let us manage your property" },
     ],
   },
-  { label: "Projects", href: "/projects" },
+  { label: "Projects", href: "https://projects.spinellirealestate.com.au/" },
   {
     label: "Resources",
     dropdown: [

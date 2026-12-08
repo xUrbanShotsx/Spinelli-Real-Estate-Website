@@ -44,7 +44,7 @@ const services = [
   },
   {
     title: "Projects",
-    href: "/projects",
+    href: "https://projects.spinellirealestate.com.au/",
     image: "/project.jpg",
   },
   {
