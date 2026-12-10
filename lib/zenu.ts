@@ -489,8 +489,5 @@ export function listingTag(l: ABListing): string | undefined {
   if (l.status === "Leased") return "Leased";
   if (l.auctionDate) return "Auction";
   if (l.method === "Auction") return "Auction";
-  const listedMs = l.listedDate ? new Date(l.listedDate).getTime() : 0;
-  const ageMs = Date.now() - listedMs;
-  if (ageMs <= 7 * 24 * 60 * 60 * 1000) return "New Listing";
   return undefined;
 }
