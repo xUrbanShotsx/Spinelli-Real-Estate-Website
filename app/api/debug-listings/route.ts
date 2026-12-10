@@ -2,63 +2,38 @@ import { NextResponse } from "next/server";
 
 export async function GET() {
   const BASE = "https://api.zenu.com.au/api/v1";
-  const headers = {
-    "X-Client-ID": process.env.ZENU_API_ID!,
-    "X-API-Key": process.env.ZENU_API_TOKEN!,
-    Accept: "application/json",
-  };
+  const id = process.env.ZENU_API_ID;
+  const token = process.env.ZENU_API_TOKEN;
 
-  try {
-    // All available listings, no filters
-    const url1 = `${BASE}/listings?version=2&include=mainImage&filter[status]=Available&limit=50`;
-    const res1 = await fetch(url1, { headers, cache: "no-store" });
-    const data1 = await res1.json();
-
-    // For Sale specifically
-    const url2 = `${BASE}/listings?version=2&include=mainImage&filter[type]=Sale&filter[status]=Available&limit=50`;
-    const res2 = await fetch(url2, { headers, cache: "no-store" });
-    const data2 = await res2.json();
-
-    const listings1 = data1?.response?.listings ?? [];
-    const listings2 = data2?.response?.listings ?? [];
-
-    return NextResponse.json({
-      credentials: {
-        clientId: process.env.ZENU_API_ID ? "SET" : "MISSING",
-        apiKey: process.env.ZENU_API_TOKEN ? "SET" : "MISSING",
-      },
-      allAvailable: {
-        httpStatus: res1.status,
-        totalItems: data1?.response?.items,
-        count: listings1.length,
-        propertyTypes: [...new Set(listings1.map((l: Record<string, unknown>) => (l.property as Record<string, unknown>)?.type))],
-        listingTypes: [...new Set(listings1.map((l: Record<string, unknown>) => l.type))],
-        statuses: [...new Set(listings1.map((l: Record<string, unknown>) => l.status))],
-        sample: listings1.slice(0, 3).map((l: Record<string, unknown>) => ({
-          id: l.id,
-          type: l.type,
-          status: l.status,
-          propertyType: (l.property as Record<string, unknown>)?.type,
-          headline: l.mainHeadline,
-        })),
-      },
-      forSale: {
-        httpStatus: res2.status,
-        totalItems: data2?.response?.items,
-        count: listings2.length,
-        propertyTypes: [...new Set(listings2.map((l: Record<string, unknown>) => (l.property as Record<string, unknown>)?.type))],
-        sample: listings2.slice(0, 5).map((l: Record<string, unknown>) => ({
-          id: l.id,
-          type: l.type,
-          status: l.status,
-          propertyType: (l.property as Record<string, unknown>)?.type,
-          headline: l.mainHeadline,
-          suburb: ((l.property as Record<string, unknown>)?.address as Record<string, unknown>)?.suburb,
-        })),
-      },
-      rawResponseKeys: data1?.response ? Object.keys(data1.response) : "no response key",
-    });
-  } catch (err) {
-    return NextResponse.json({ error: String(err) }, { status: 500 });
+  if (!id || !token) {
+    return NextResponse.json({ error: "ZENU_API_ID or ZENU_API_TOKEN not set" }, { status: 500 });
   }
+
+  const encoded = Buffer.from(`${id}:${token}`).toString("base64");
+  const headers = { Authorization: `Basic ${encoded}`, Accept: "application/json" };
+
+  async function hit(label: string, url: string) {
+    try {
+      const res = await fetch(url, { headers, cache: "no-store" });
+      const json = await res.json();
+      return { label, status: res.status, success: json.success, pagination: json.pagination, count: (json.data ?? []).length, sample: (json.data ?? []).slice(0, 3), raw: json.success === false ? json : undefined };
+    } catch (e) {
+      return { label, error: String(e) };
+    }
+  }
+
+  const [all, forSale, forLease, sold] = await Promise.all([
+    hit("all (no filter)", `${BASE}/listings?page[size]=5`),
+    hit("for sale (Residential, On Market)", `${BASE}/listings?filter[category]=Residential&filter[method]=Sale&filter[status]=On Market&page[size]=5`),
+    hit("for lease (Residential, On Market)", `${BASE}/listings?filter[category]=Residential&filter[method]=Lease&filter[status]=On Market&page[size]=5`),
+    hit("sold (Residential, Settled)", `${BASE}/listings?filter[category]=Residential&filter[status]=Settled&page[size]=5`),
+  ]);
+
+  return NextResponse.json({
+    credentials: { ZENU_API_ID: id ? "SET" : "MISSING", ZENU_API_TOKEN: token ? "SET" : "MISSING" },
+    all,
+    forSale,
+    forLease,
+    sold,
+  });
 }
