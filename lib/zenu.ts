@@ -166,7 +166,7 @@ function totalParking(f?: ZRaw["features"]): number {
   );
 }
 
-function sortedImages(imgs?: ZRaw["images"]): ZRaw["images"] {
+function sortedImages(imgs?: ZRaw["images"]): NonNullable<ZRaw["images"]> {
   return (imgs ?? []).slice().sort((a, b) => a.sequence - b.sequence);
 }
 
