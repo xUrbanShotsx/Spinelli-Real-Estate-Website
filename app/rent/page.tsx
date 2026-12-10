@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import RentalListings from "@/components/RentalListings";
 import Link from "next/link";
-import { fetchForLease, mapListing } from "@/lib/agentbox";
+import { fetchForLease, mapListing } from "@/lib/zenu";
 import { residentialRentProperties } from "@/lib/data";
 
 export const metadata: Metadata = {

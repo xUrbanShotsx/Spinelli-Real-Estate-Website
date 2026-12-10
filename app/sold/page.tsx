@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import SoldListings from "@/components/SoldListings";
 import Link from "next/link";
-import { fetchAllListings, mapListing } from "@/lib/agentbox";
+import { fetchAllListings, mapListing } from "@/lib/zenu";
 import type { Property } from "@/lib/types";
 
 export const metadata: Metadata = {

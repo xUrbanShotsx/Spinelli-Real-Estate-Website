@@ -4,7 +4,7 @@ import PropertyCard from "@/components/PropertyCard";
 import TestimonialsSlider from "@/components/TestimonialsSlider";
 import MarketStats from "@/components/MarketStats";
 import { residentialSaleProperties } from "@/lib/data";
-import { fetchForSale, mapListing } from "@/lib/agentbox";
+import { fetchForSale, mapListing } from "@/lib/zenu";
 import type { Property } from "@/lib/types";
 
 export const metadata: Metadata = {

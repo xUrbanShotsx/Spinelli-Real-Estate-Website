@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 
 export async function GET() {
-  const BASE = "https://api.agentboxcrm.com.au";
+  const BASE = "https://api.zenu.com.au/api/v1";
 
   const headers = {
-    "X-Client-ID": process.env.AGENTBOX_CLIENT_ID!,
-    "X-API-Key": process.env.AGENTBOX_API_KEY!,
+    "X-Client-ID": process.env.ZENU_API_ID!,
+    "X-API-Key": process.env.ZENU_API_TOKEN!,
     Accept: "application/json",
   };
 

@@ -1,13 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const BASE = "https://api.agentboxcrm.com.au";
-const VERSION = "2";
+const BASE = "https://api.zenu.com.au/api/v1";
 
-function agentboxHeaders() {
+function zenuHeaders() {
+  const id = process.env.ZENU_API_ID!;
+  const token = process.env.ZENU_API_TOKEN!;
+  const encoded = Buffer.from(`${id}:${token}`).toString("base64");
   return {
-    "X-Client-ID": process.env.AGENTBOX_CLIENT_ID!,
-    "X-API-Key": process.env.AGENTBOX_API_KEY!,
+    Authorization: `Basic ${encoded}`,
     Accept: "application/json",
     "Content-Type": "application/json",
   };
@@ -65,43 +66,29 @@ export async function POST(req: NextRequest) {
       lines.push(comments);
     }
 
-    const enquiryBody = {
-      enquiry: {
-        comment: lines.join("\n"),
-        feedback: offerPrice,
-        source: "Website",
-        attachedListing: { id: String(listingId) },
-        attachedContact: {
-          firstName,
-          lastName,
-          email,
-          phone,
-          mobile: phone,
-          ...(buyerAddress ? { address: { streetAddress: buyerAddress } } : {}),
-          contactClasses: [{ name: "Prospective Buyer" }],
-          actions: {
-            attachListingAgents: true,
-            addDefaultContactClasses: true,
-            addDefaultSubscriptions: false,
-            addDefaultRequirements: false,
-          },
-        },
-      },
+    const enquiryBody: Record<string, unknown> = {
+      first_name: firstName,
+      last_name: lastName,
+      email,
+      phone,
+      message: lines.join("\n"),
+      source: "Website",
+      listing_id: String(listingId),
     };
 
     // Submit to CRM (non-fatal)
     try {
-      const crmRes = await fetch(`${BASE}/enquiries?version=${VERSION}`, {
+      const crmRes = await fetch(`${BASE}/enquiries`, {
         method: "POST",
-        headers: agentboxHeaders(),
+        headers: zenuHeaders(),
         body: JSON.stringify(enquiryBody),
       });
       if (!crmRes.ok) {
         const text = await crmRes.text();
-        console.error("AgentBox offer submission failed:", crmRes.status, text);
+        console.error("Zenu offer submission failed:", crmRes.status, text);
       }
     } catch (crmErr) {
-      console.error("AgentBox offer error:", crmErr);
+      console.error("Zenu offer error:", crmErr);
     }
 
     // Send notification email

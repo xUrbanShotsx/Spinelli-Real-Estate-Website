@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { residentialSaleProperties } from "@/lib/data";
-import { fetchListing, mapListing } from "@/lib/agentbox";
+import { fetchListing, mapListing } from "@/lib/zenu";
 import OfferPage from "./OfferPage";
 import type { Property } from "@/lib/types";
 

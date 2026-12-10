@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import CommercialListings from "@/components/CommercialListings";
 import Link from "next/link";
-import { fetchCommercialSale, mapListing } from "@/lib/agentbox";
+import { fetchCommercialSale, mapListing } from "@/lib/zenu";
 import { commercialProperties } from "@/lib/data";
 import type { Property } from "@/lib/types";
 

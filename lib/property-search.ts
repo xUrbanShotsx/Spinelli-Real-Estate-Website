@@ -8,7 +8,7 @@ import {
   fetchListing,
   mapListing,
   type ABListing,
-} from "./agentbox";
+} from "./zenu";
 import type { Property } from "./types";
 
 export interface SearchParams {
@@ -69,12 +69,12 @@ function toCard(p: Property, ab?: ABListing): PropertyCard {
 
 function typeToFilters(listingType: SearchParams["listingType"] = "sale"): Record<string, string> {
   switch (listingType) {
-    case "rent":            return { "filter[type]": "Lease",    "filter[status]": "Available", "filter[propertyType]": "Residential" };
-    case "commercial-sale": return { "filter[type]": "Sale",     "filter[status]": "Available", "filter[propertyType]": "Commercial" };
-    case "commercial-lease":return { "filter[type]": "Lease",    "filter[status]": "Available", "filter[propertyType]": "Commercial" };
-    case "business":        return { "filter[type]": "Sale",     "filter[status]": "Available", "filter[propertyType]": "Business" };
-    case "sold":            return { "filter[type]": "Sale",     "filter[status]": "Settled" };
-    default:                return { "filter[type]": "Sale",     "filter[status]": "Available", "filter[propertyType]": "Residential" };
+    case "rent":             return { "filter[category]": "Residential", "filter[method]": "Lease",  "filter[status]": "On Market" };
+    case "commercial-sale":  return { "filter[category]": "Commercial",  "filter[method]": "Sale",   "filter[status]": "On Market" };
+    case "commercial-lease": return { "filter[category]": "Commercial",  "filter[method]": "Lease",  "filter[status]": "On Market" };
+    case "business":         return { "filter[category]": "Business",                                 "filter[status]": "On Market" };
+    case "sold":             return { "filter[category]": "Residential",                              "filter[status]": "Settled" };
+    default:                 return { "filter[category]": "Residential", "filter[method]": "Sale",   "filter[status]": "On Market" };
   }
 }
 
@@ -82,15 +82,11 @@ export async function searchProperties(params: SearchParams): Promise<SearchResu
   const limit = Math.min(params.limit ?? 6, 20);
   const filters: Record<string, string> = {
     ...typeToFilters(params.listingType),
-    "sort[listedDate]": "desc",
-    limit: "50",
-    page: "1",
+    "page[number]": "1",
+    "page[size]": "50",
   };
 
-  if (params.suburb) {
-    // Pass to AgentBox for server-side filtering; also do client-side below for case tolerance
-    filters["filter[suburb]"] = params.suburb;
-  }
+  // Suburb filtering is done client-side below (Zenu does not expose a suburb filter)
   if (params.minBedrooms) {
     filters["filter[bedrooms][min]"] = String(params.minBedrooms);
   }
@@ -180,9 +176,9 @@ export async function getPropertyInspections(id: string): Promise<{ date: string
     const listing = await fetchListing(id, 60);
     const dates = listing.inspectionDates ?? [];
     return dates.map(d => ({
-      date: new Date(d.startDate).toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long" }),
-      start: new Date(d.startDate).toLocaleTimeString("en-AU", { hour: "2-digit", minute: "2-digit" }),
-      end: new Date(d.endDate).toLocaleTimeString("en-AU", { hour: "2-digit", minute: "2-digit" }),
+      date: new Date(d.startDate).toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long", timeZone: "Australia/Sydney" }),
+      start: new Date(d.startDate).toLocaleTimeString("en-AU", { hour: "2-digit", minute: "2-digit", timeZone: "Australia/Sydney" }),
+      end: new Date(d.endDate).toLocaleTimeString("en-AU", { hour: "2-digit", minute: "2-digit", timeZone: "Australia/Sydney" }),
     }));
   } catch {
     return [];

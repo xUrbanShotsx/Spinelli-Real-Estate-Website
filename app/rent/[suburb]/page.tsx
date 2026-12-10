@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { suburbs } from "@/lib/data";
-import { fetchAllListings, mapListing } from "@/lib/agentbox";
+import { fetchAllListings, mapListing } from "@/lib/zenu";
 import PropertyCard from "@/components/PropertyCard";
 
 export const revalidate = 300;

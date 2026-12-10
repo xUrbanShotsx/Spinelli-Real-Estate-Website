@@ -7,7 +7,7 @@ import {
   commercialProperties,
   businessListings,
 } from "@/lib/data";
-import { fetchListing, mapListing } from "@/lib/agentbox";
+import { fetchListing, mapListing } from "@/lib/zenu";
 import PropertyDetailClient from "./PropertyDetailClient";
 import type { Property } from "@/lib/types";
 

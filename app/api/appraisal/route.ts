@@ -1,13 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const BASE = "https://api.agentboxcrm.com.au";
-const VERSION = "2";
+const BASE = "https://api.zenu.com.au/api/v1";
 
-function agentboxHeaders() {
+function zenuHeaders() {
+  const id = process.env.ZENU_API_ID!;
+  const token = process.env.ZENU_API_TOKEN!;
+  const encoded = Buffer.from(`${id}:${token}`).toString("base64");
   return {
-    "X-Client-ID": process.env.AGENTBOX_CLIENT_ID!,
-    "X-API-Key": process.env.AGENTBOX_API_KEY!,
+    Authorization: `Basic ${encoded}`,
     Accept: "application/json",
     "Content-Type": "application/json",
   };
@@ -28,38 +29,26 @@ export async function POST(req: NextRequest) {
     if (message) commentLines.push("", "Additional details:", message);
 
     try {
-      const crmRes = await fetch(`${BASE}/enquiries?version=${VERSION}`, {
+      const crmRes = await fetch(`${BASE}/enquiries`, {
         method: "POST",
-        headers: agentboxHeaders(),
+        headers: zenuHeaders(),
         body: JSON.stringify({
-          enquiry: {
-            comment: commentLines.join("\n"),
-            source: "Website",
-            attachedContact: {
-              firstName,
-              lastName,
-              email,
-              phone,
-              mobile: phone,
-              contactClasses: [{ name: "Prospective Vendor" }],
-              actions: {
-                attachListingAgents: false,
-                addDefaultContactClasses: true,
-                addDefaultSubscriptions: false,
-                addDefaultRequirements: false,
-              },
-            },
-          },
+          first_name: firstName,
+          last_name: lastName,
+          email,
+          phone,
+          message: commentLines.join("\n"),
+          source: "Website",
         }),
       });
       if (!crmRes.ok) {
         const text = await crmRes.text();
-        console.error("AgentBox appraisal error:", crmRes.status, text);
+        console.error("Zenu appraisal error:", crmRes.status, text);
       } else {
-        console.log("AgentBox appraisal contact created successfully");
+        console.log("Zenu appraisal contact created successfully");
       }
     } catch (crmErr) {
-      console.error("AgentBox appraisal error:", crmErr);
+      console.error("Zenu appraisal error:", crmErr);
     }
 
     // Send notification email

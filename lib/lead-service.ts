@@ -38,12 +38,14 @@ export interface LeadData {
   source: string;
 }
 
-const BASE = "https://api.agentboxcrm.com.au";
+const BASE = "https://api.zenu.com.au/api/v1";
 
-function agentboxHeaders() {
+function zenuHeaders() {
+  const id = process.env.ZENU_API_ID!;
+  const token = process.env.ZENU_API_TOKEN!;
+  const encoded = Buffer.from(`${id}:${token}`).toString("base64");
   return {
-    "X-Client-ID": process.env.AGENTBOX_CLIENT_ID!,
-    "X-API-Key": process.env.AGENTBOX_API_KEY!,
+    Authorization: `Basic ${encoded}`,
     Accept: "application/json",
     "Content-Type": "application/json",
   };
@@ -79,42 +81,30 @@ export async function submitLead(lead: LeadData): Promise<{ success: boolean; me
 
   let crmSuccess = false;
 
-  // 1. Try AgentBox CRM
-  if (process.env.AGENTBOX_CLIENT_ID && process.env.AGENTBOX_API_KEY) {
+  // 1. Try Zenu CRM
+  if (process.env.ZENU_API_ID && process.env.ZENU_API_TOKEN) {
     try {
-      const contactClass = LEAD_TYPE_TO_CLASS[type] ?? "General Enquiry";
-      const crmBody = {
-        enquiry: {
-          comment: fullComment,
-          source: "Website",
-          ...(lead.propertyId ? { listing: { id: lead.propertyId } } : {}),
-          attachedContact: {
-            firstName,
-            lastName,
-            email: email || "",
-            phone: phone || "",
-            mobile: phone || "",
-            contactClasses: [{ name: contactClass }],
-            actions: {
-              attachListingAgents: !!lead.propertyId,
-              addDefaultContactClasses: true,
-              addDefaultSubscriptions: false,
-              addDefaultRequirements: false,
-            },
-          },
-        },
+      const crmBody: Record<string, unknown> = {
+        first_name: firstName,
+        last_name: lastName,
+        email: email || "",
+        phone: phone || "",
+        message: fullComment,
+        source: "Website",
       };
-      const crmRes = await fetch(`${BASE}/enquiries?version=2`, {
+      if (lead.propertyId) crmBody.listing_id = lead.propertyId;
+
+      const crmRes = await fetch(`${BASE}/enquiries`, {
         method: "POST",
-        headers: agentboxHeaders(),
+        headers: zenuHeaders(),
         body: JSON.stringify(crmBody),
       });
       crmSuccess = crmRes.ok;
       if (!crmRes.ok) {
-        console.error("Spinelli AI — AgentBox lead error:", crmRes.status, await crmRes.text());
+        console.error("Spinelli AI — Zenu lead error:", crmRes.status, await crmRes.text());
       }
     } catch (err) {
-      console.error("Spinelli AI — AgentBox lead exception:", err);
+      console.error("Spinelli AI — Zenu lead exception:", err);
     }
   }
 
@@ -149,7 +139,7 @@ export async function submitLead(lead: LeadData): Promise<{ success: boolean; me
             <div style="padding:14px 16px;background:#f8f8f8;font-size:13px;line-height:1.7;white-space:pre-wrap">${message.replace(/</g,"&lt;")}</div>
           </div>
           <div style="padding:14px 28px;background:#f8f8f8;border:1px solid #E8E5DF;border-top:none">
-            <p style="font-size:10px;color:#a2b0aa;margin:0">Spinelli AI Website Concierge · CRM submitted: ${crmSuccess ? "✓" : "✗ (email fallback)"}</p>
+            <p style="font-size:10px;color:#a2b0aa;margin:0">Spinelli AI Website Concierge · Zenu CRM submitted: ${crmSuccess ? "✓" : "✗ (email fallback)"}</p>
           </div>
         </div>`,
     });

@@ -1,12 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const BASE = "https://api.agentboxcrm.com.au";
+const BASE = "https://api.zenu.com.au/api/v1";
 
-function abHeaders() {
+function zenuHeaders() {
+  const id = process.env.ZENU_API_ID!;
+  const token = process.env.ZENU_API_TOKEN!;
+  const encoded = Buffer.from(`${id}:${token}`).toString("base64");
   return {
-    "X-Client-ID": process.env.AGENTBOX_CLIENT_ID!,
-    "X-API-Key": process.env.AGENTBOX_API_KEY!,
+    Authorization: `Basic ${encoded}`,
     Accept: "application/json",
     "Content-Type": "application/json",
   };
@@ -20,29 +22,17 @@ async function submitDeveloperEnquiry(payload: {
   message: string;
 }) {
   const body = {
-    enquiry: {
-      comment: `[Developer Enquiry] ${payload.message}`,
-      source: "Website",
-      attachedContact: {
-        firstName: payload.firstName,
-        lastName: payload.lastName,
-        email: payload.email,
-        phone: payload.phone,
-        mobile: payload.phone,
-        contactClasses: [{ name: "Developer" }],
-        actions: {
-          attachListingAgents: false,
-          addDefaultContactClasses: true,
-          addDefaultSubscriptions: false,
-          addDefaultRequirements: false,
-        },
-      },
-    },
+    first_name: payload.firstName,
+    last_name: payload.lastName,
+    email: payload.email,
+    phone: payload.phone,
+    message: `[Developer Enquiry] ${payload.message}`,
+    source: "Website",
   };
 
-  const res = await fetch(`${BASE}/enquiries?version=2`, {
+  const res = await fetch(`${BASE}/enquiries`, {
     method: "POST",
-    headers: abHeaders(),
+    headers: zenuHeaders(),
     body: JSON.stringify(body),
   });
 

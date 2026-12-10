@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { fetchAllListings, mapListing } from "@/lib/agentbox";
+import { fetchAllListings, mapListing } from "@/lib/zenu";
 
 export const metadata: Metadata = {
   title: "Open Homes | Spinelli Real Estate",
