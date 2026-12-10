@@ -18,10 +18,6 @@ const staticProperties = [
   ...businessListings,
 ];
 
-function isAgentBoxId(id: string) {
-  return /^[0-9]+[A-Z][0-9]+$/.test(id);
-}
-
 export const dynamicParams = true;
 
 export function generateStaticParams() {
@@ -31,7 +27,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   let property: Property | undefined = staticProperties.find((p) => p.id === id);
-  if (!property && isAgentBoxId(id)) {
+  if (!property) {
     try { property = mapListing(await fetchListing(id)); } catch {}
   }
   if (!property) return {};
@@ -43,7 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 export default async function PropertyEnquirePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   let property: Property | undefined = staticProperties.find((p) => p.id === id);
-  if (!property && isAgentBoxId(id)) {
+  if (!property) {
     try { property = mapListing(await fetchListing(id)); } catch {}
   }
   if (!property) notFound();

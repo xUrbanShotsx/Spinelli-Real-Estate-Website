@@ -18,16 +18,11 @@ const staticProperties = [
   ...businessListings,
 ];
 
-// AgentBox IDs look like "12P1164" — alphanumeric with no dashes
-function isAgentBoxId(id: string) {
-  return /^[0-9]+[A-Z][0-9]+$/.test(id);
-}
-
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   let property: Property | undefined = staticProperties.find((p) => p.id === id);
 
-  if (!property && isAgentBoxId(id)) {
+  if (!property) {
     try {
       const listing = await fetchListing(id);
       property = mapListing(listing);
@@ -54,8 +49,8 @@ export default async function PropertyPage({ params }: { params: Promise<{ id: s
   // 1. Try static data first
   let property: Property | undefined = staticProperties.find((p) => p.id === id);
 
-  // 2. Try AgentBox for IDs that look like AgentBox format
-  if (!property && isAgentBoxId(id)) {
+  // 2. Try Zenu for any dynamic ID
+  if (!property) {
     try {
       const listing = await fetchListing(id);
       property = mapListing(listing);
