@@ -36,12 +36,12 @@ export default async function BuySuburbPage({ params }: Props) {
   let listings: ReturnType<typeof mapListing>[] = [];
   try {
     const all = await fetchAllListings({
-      "filter[type]": "Sale",
-      "filter[status]": "Available",
-      "filter[suburb]": suburb.name,
-      "sort[listedDate]": "desc",
+      "filter[category]": "Residential",
+      "filter[method]": "Sale",
+      "filter[status]": "On Market",
     });
     listings = all
+      .filter((l) => (l.property.address.suburb ?? "").toLowerCase() === suburb.name.toLowerCase())
       .filter((l) => l.property.type === "Residential")
       .map(mapListing);
   } catch {

@@ -14,9 +14,9 @@ export default async function OpenHomesPage() {
 
   try {
     const all = await fetchAllListings({
-      "filter[type]": "Sale",
-      "filter[status]": "Available",
-      "sort[listedDate]": "desc",
+      "filter[category]": "Residential",
+      "filter[method]": "Sale",
+      "filter[status]": "On Market",
     });
     listings = all
       .filter((l) => {

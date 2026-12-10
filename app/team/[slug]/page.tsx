@@ -50,18 +50,8 @@ export default async function TeamMemberPage({ params }: { params: Promise<{ slu
     const memberEmail = member.email?.toLowerCase();
 
     const [settledListings, leasedListings] = await Promise.all([
-      fetchAllListings({
-        "filter[type]": "Sale",
-        "filter[status]": "Settled",
-        "sort[listedDate]": "desc",
-        include: "mainImage,description,relatedStaffMembers",
-      }),
-      fetchAllListings({
-        "filter[type]": "Lease",
-        "filter[status]": "Leased",
-        "sort[listedDate]": "desc",
-        include: "mainImage,description,relatedStaffMembers",
-      }),
+      fetchAllListings({ "filter[category]": "Residential", "filter[status]": "Settled" }),
+      fetchAllListings({ "filter[category]": "Residential", "filter[status]": "Leased" }),
     ]);
 
     const allListings = [...settledListings, ...leasedListings];

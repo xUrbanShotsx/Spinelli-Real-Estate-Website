@@ -33,12 +33,12 @@ export default async function SellSuburbPage({ params }: Props) {
   // Fetch recent sold results for this suburb
   let recentSold: ReturnType<typeof mapListing>[] = [];
   try {
-    const [settled, sold, unconditional] = await Promise.all([
-      fetchAllListings({ "filter[type]": "Sale", "filter[status]": "Settled", "filter[suburb]": suburb.name, "sort[listedDate]": "desc" }),
-      fetchAllListings({ "filter[type]": "Sale", "filter[status]": "Sold", "filter[suburb]": suburb.name, "sort[listedDate]": "desc" }),
-      fetchAllListings({ "filter[type]": "Sale", "filter[status]": "Unconditional", "filter[suburb]": suburb.name, "sort[listedDate]": "desc" }),
+    const [settled, sold] = await Promise.all([
+      fetchAllListings({ "filter[category]": "Residential", "filter[status]": "Settled" }),
+      fetchAllListings({ "filter[category]": "Residential", "filter[status]": "Sold" }),
     ]);
-    recentSold = [...settled, ...sold, ...unconditional]
+    recentSold = [...settled, ...sold]
+      .filter((l) => (l.property.address.suburb ?? "").toLowerCase() === suburb.name.toLowerCase())
       .filter((l) => l.property.type === "Residential")
       .sort((a, b) => new Date(b.listedDate).getTime() - new Date(a.listedDate).getTime())
       .slice(0, 6)
