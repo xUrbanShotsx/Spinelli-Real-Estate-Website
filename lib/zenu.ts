@@ -444,7 +444,7 @@ export function mapListing(l: ABListing): Property {
     address,
     suburb: addr.suburb,
     price: (() => {
-      const contactAgentIds: string[] = [];
+      const contactAgentIds = ["3195450", "3195448", "3195443", "3195437"];
       if (contactAgentIds.includes(l.id)) return "Contact Agent";
       const isSold = ["Settled", "Sold", "Unconditional"].includes(l.status);
       if (isSold) {
