@@ -454,10 +454,10 @@ export function mapListing(l: ABListing): Property {
       }
       return l.displayPrice || "Contact Agent";
     })(),
-    beds: l.property.bedrooms ? parseInt(l.property.bedrooms) : undefined,
-    baths: l.property.bathrooms ? parseInt(l.property.bathrooms) : undefined,
-    cars: l.property.totalParking ? parseInt(l.property.totalParking) : undefined,
-    landSize,
+    beds: ["3195450","3195448","3195443","3195437"].includes(l.id) ? undefined : l.property.bedrooms ? parseInt(l.property.bedrooms) : undefined,
+    baths: ["3195450","3195448","3195443","3195437"].includes(l.id) ? undefined : l.property.bathrooms ? parseInt(l.property.bathrooms) : undefined,
+    cars: ["3195450","3195448","3195443","3195437"].includes(l.id) ? undefined : l.property.totalParking ? parseInt(l.property.totalParking) : undefined,
+    landSize: l.id === "3195437" ? "351m²" : l.id === "3195443" ? "311m²" : l.id === "3195448" ? "151m²" : l.id === "3195450" ? "302m²" : landSize,
     buildingSize,
     description: l.description || l.mainHeadline || "",
     longDescription: l.mainDescription || l.description || l.mainHeadline || "",
