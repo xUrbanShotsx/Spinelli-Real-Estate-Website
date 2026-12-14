@@ -25,11 +25,13 @@ export const revalidate = 300;
 export default async function SoldPage() {
   let properties: Property[] = [];
   try {
-    const [settled, sold] = await Promise.all([
+    const [settled, sold, commercialSettled, commercialSold] = await Promise.all([
       fetchAllListings({ "filter[category]": "Residential", "filter[status]": "Settled" }),
       fetchAllListings({ "filter[category]": "Residential", "filter[status]": "Sold" }),
+      fetchAllListings({ "filter[category]": "Commercial", "filter[status]": "Settled" }),
+      fetchAllListings({ "filter[category]": "Commercial", "filter[status]": "Sold" }),
     ]);
-    const combined = [...settled, ...sold];
+    const combined = [...settled, ...sold, ...commercialSettled, ...commercialSold];
     // Deduplicate by id and sort most recent first
     const seen = new Set<string>();
     const unique = combined.filter(l => { if (seen.has(l.id)) return false; seen.add(l.id); return true; });
