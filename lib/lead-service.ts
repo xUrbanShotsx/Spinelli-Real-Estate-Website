@@ -4,6 +4,7 @@
  * Falls back to email-only if CRM is unavailable — leads are never lost.
  */
 import { Resend } from "resend";
+import { zenuEnquiryBody } from "./zenu";
 import { CHAT_CONFIG } from "./chat-config";
 
 export type LeadType =
@@ -84,15 +85,7 @@ export async function submitLead(lead: LeadData): Promise<{ success: boolean; me
   // 1. Try Zenu CRM
   if (process.env.ZENU_API_ID && process.env.ZENU_API_TOKEN) {
     try {
-      const crmBody: Record<string, unknown> = {
-        first_name: firstName,
-        last_name: lastName,
-        email: email || "",
-        phone: phone || "",
-        message: fullComment,
-        source: "Website",
-      };
-      if (lead.propertyId) crmBody.listing_id = lead.propertyId;
+      const crmBody = zenuEnquiryBody({ firstName, lastName, email, phone, comment: fullComment, listingId: lead.propertyId });
 
       const crmRes = await fetch(`${BASE}/enquiries`, {
         method: "POST",

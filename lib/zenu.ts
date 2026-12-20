@@ -366,19 +366,23 @@ export interface EnquiryPayload {
   listingId?: string;
 }
 
-export async function submitEnquiry(payload: EnquiryPayload): Promise<boolean> {
+export function zenuEnquiryBody(p: { firstName: string; lastName: string; email?: string; phone?: string; comment: string; listingId?: string | number }): Record<string, unknown> {
   const body: Record<string, unknown> = {
-    first_name: payload.firstName,
-    last_name: payload.lastName,
-    email: payload.email,
-    phone: payload.phone,
-    message: payload.message,
-    source: "Website",
+    comment: p.comment,
+    contact: {
+      first_name: p.firstName,
+      last_name: p.lastName,
+      email: p.email || undefined,
+      phone: p.phone || undefined,
+    },
   };
+  const lid = Number(p.listingId);
+  if (p.listingId && Number.isInteger(lid)) body.listing_id = lid;
+  return body;
+}
 
-  if (payload.listingId) {
-    body.listing_id = payload.listingId;
-  }
+export async function submitEnquiry(payload: EnquiryPayload): Promise<boolean> {
+  const body = zenuEnquiryBody({ ...payload, comment: payload.message });
 
   const res = await fetch(buildUrl("/enquiries"), {
     method: "POST",

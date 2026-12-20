@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
+import { zenuEnquiryBody } from "@/lib/zenu";
 
 const BASE = "https://api.zenu.com.au/api/v1";
 
@@ -66,15 +67,7 @@ export async function POST(req: NextRequest) {
       lines.push(comments);
     }
 
-    const enquiryBody: Record<string, unknown> = {
-      first_name: firstName,
-      last_name: lastName,
-      email,
-      phone,
-      message: lines.join("\n"),
-      source: "Website",
-      listing_id: String(listingId),
-    };
+    const enquiryBody = zenuEnquiryBody({ firstName, lastName, email, phone, comment: lines.join("\n"), listingId });
 
     // Submit to CRM (non-fatal)
     try {
