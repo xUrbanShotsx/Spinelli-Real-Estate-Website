@@ -4,7 +4,7 @@
  * Falls back to email-only if CRM is unavailable — leads are never lost.
  */
 import { Resend } from "resend";
-import { zenuEnquiryBody } from "./zenu";
+import { zenuEnquiryBody, zenuPostEnquiry } from "./zenu";
 import { CHAT_CONFIG } from "./chat-config";
 
 export type LeadType =
@@ -87,11 +87,7 @@ export async function submitLead(lead: LeadData): Promise<{ success: boolean; me
     try {
       const crmBody = zenuEnquiryBody({ firstName, lastName, email, phone, comment: fullComment, listingId: lead.propertyId });
 
-      const crmRes = await fetch(`${BASE}/enquiries`, {
-        method: "POST",
-        headers: zenuHeaders(),
-        body: JSON.stringify(crmBody),
-      });
+      const crmRes = await zenuPostEnquiry(crmBody);
       crmSuccess = crmRes.ok;
       if (!crmRes.ok) {
         console.error("Spinelli AI — Zenu lead error:", crmRes.status, await crmRes.text());

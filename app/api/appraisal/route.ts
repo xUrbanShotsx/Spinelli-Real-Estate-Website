@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
-import { zenuEnquiryBody } from "@/lib/zenu";
+import { zenuEnquiryBody, zenuPostEnquiry } from "@/lib/zenu";
 
 const BASE = "https://api.zenu.com.au/api/v1";
 
@@ -30,11 +30,7 @@ export async function POST(req: NextRequest) {
     if (message) commentLines.push("", "Additional details:", message);
 
     try {
-      const crmRes = await fetch(`${BASE}/enquiries`, {
-        method: "POST",
-        headers: zenuHeaders(),
-        body: JSON.stringify(zenuEnquiryBody({ firstName, lastName, email, phone, comment: commentLines.join("\n") })),
-      });
+      const crmRes = await zenuPostEnquiry(zenuEnquiryBody({ firstName, lastName, email, phone, comment: commentLines.join("\n") }));
       if (!crmRes.ok) {
         const text = await crmRes.text();
         console.error("Zenu appraisal error:", crmRes.status, text);

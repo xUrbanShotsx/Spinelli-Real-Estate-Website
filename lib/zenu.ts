@@ -368,6 +368,8 @@ export interface EnquiryPayload {
 
 export function zenuEnquiryBody(p: { firstName: string; lastName: string; email?: string; phone?: string; comment: string; listingId?: string | number }): Record<string, unknown> {
   const body: Record<string, unknown> = {
+    office_id: Number(process.env.ZENU_OFFICE_ID ?? 1486),
+    enquiry_date: new Date().toISOString().slice(0, 19),
     comment: p.comment,
     contact: {
       first_name: p.firstName,
@@ -381,16 +383,22 @@ export function zenuEnquiryBody(p: { firstName: string; lastName: string; email?
   return body;
 }
 
-export async function submitEnquiry(payload: EnquiryPayload): Promise<boolean> {
-  const body = zenuEnquiryBody({ ...payload, comment: payload.message });
-
+export async function zenuPostEnquiry(body: Record<string, unknown>): Promise<Response> {
   const res = await fetch(buildUrl("/enquiries"), {
     method: "POST",
     headers: { ...authHeader(), "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
+  const text = await res.text();
+  let success = false;
+  try { success = JSON.parse(text).success === true; } catch {}
+  return new Response(text, { status: res.ok && success ? 200 : 502 });
+}
 
-  return res.ok;
+export async function submitEnquiry(payload: EnquiryPayload): Promise<boolean> {
+  const body = zenuEnquiryBody({ ...payload, comment: payload.message });
+
+  return (await zenuPostEnquiry(body)).ok;
 }
 
 // ─── Map ABListing → our Property type ───────────────────────────────────────

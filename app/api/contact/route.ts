@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
-import { zenuEnquiryBody } from "@/lib/zenu";
+import { zenuEnquiryBody, zenuPostEnquiry } from "@/lib/zenu";
 
 const BASE = "https://api.zenu.com.au/api/v1";
 
@@ -40,11 +40,7 @@ export async function POST(req: NextRequest) {
     try {
       const crmBody = zenuEnquiryBody({ firstName, lastName, email, phone, comment });
 
-      const crmRes = await fetch(`${BASE}/enquiries`, {
-        method: "POST",
-        headers: zenuHeaders(),
-        body: JSON.stringify(crmBody),
-      });
+      const crmRes = await zenuPostEnquiry(crmBody);
 
       if (!crmRes.ok) {
         const text = await crmRes.text();

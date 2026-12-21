@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
-import { zenuEnquiryBody } from "@/lib/zenu";
+import { zenuEnquiryBody, zenuPostEnquiry } from "@/lib/zenu";
 
 const BASE = "https://api.zenu.com.au/api/v1";
 
@@ -30,11 +30,7 @@ async function submitDeveloperEnquiry(payload: {
     comment: `[Developer Enquiry] ${payload.message}`,
   });
 
-  const res = await fetch(`${BASE}/enquiries`, {
-    method: "POST",
-    headers: zenuHeaders(),
-    body: JSON.stringify(body),
-  });
+  const res = await zenuPostEnquiry(body);
 
   return res.ok;
 }
